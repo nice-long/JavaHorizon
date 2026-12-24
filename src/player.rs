@@ -9,6 +9,8 @@ const DRAG: f64 = 0.98;
 const JUMP: f64 = 0.42;
 const WALK: f64 = 4.317 / 20.0;
 const EPS: f64 = 1e-7;
+const MIN_Y: f64 = -64.0;
+const SPAWN: [f64; 3] = [0.0, 80.0, 0.0];
 
 #[derive(Default, Clone, Copy)]
 pub struct Input {
@@ -44,6 +46,7 @@ impl Player {
             self.vel_y = 0.0;
         }
         self.vel_y = (self.vel_y - GRAVITY) * DRAG;
+        if self.pos[1] < MIN_Y { self.pos = SPAWN; self.vel_y = 0.0; self.on_ground = false; }
     }
 
     /// Di chuyển trên một trục. Trả về true nếu đụng block rắn.

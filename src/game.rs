@@ -26,7 +26,7 @@ impl Game {
     }
 
     pub fn step(&mut self, input: Input) {
-        self.player.tick(input, &self.level, &self.reg);
+        self.level.ensure_around(self.player.pos[0], self.player.pos[2], 48); self.player.tick(input, &self.level, &self.reg);
         self.tick += 1;
     }
 
