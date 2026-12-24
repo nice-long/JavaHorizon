@@ -71,3 +71,16 @@ impl Level {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn terrain_far_from_origin() {
+        let mut l = Level::default();
+        l.generate(32, 1, 2, 3);
+        l.ensure_around(300.0, -200.0, 48);
+        assert_ne!(l.get(300, 3, -200), AIR);
+    }
+}
