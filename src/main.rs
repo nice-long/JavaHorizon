@@ -1,28 +1,31 @@
 mod block;
-mod chunk;
-mod render;
+mod inventory;
 
-use block::{BlockRegistry, AIR};
-use chunk::Chunk;
+use block::BlockRegistry;
+use inventory::{craft, Inventory, Recipe};
 
 fn main() {
     let mut reg = BlockRegistry::new();
     let stone = reg.register("stone", true);
-    let dirt = reg.register("dirt", true);
-    let grass = reg.register("grass", true);
     let ruby = reg.register("ruby", true);
 
-    let mut chunk = Chunk::new();
-    for x in 0..16 {
-        for z in 0..16 {
-            chunk.set(x, 0, z, stone);
-            chunk.set(x, 1, z, dirt);
-            chunk.set(x, 2, z, grass);
-        }
-    }
-    chunk.set(7, 2, 7, ruby);
-    chunk.set(5, 2, 5, AIR);
+    let mut inv = Inventory::new();
+    inv.add(stone, 10);
 
-    render::write_html(&chunk, &reg, "javahorizon.html").expect("lỗi ghi html");
-    println!("Đã tạo javahorizon.html");
+    // Công thức: 4 stone -> 1 ruby
+    let recipe = Recipe {
+        input: vec![(stone, 4)],
+        output: (ruby, 1),
+    };
+
+    for i in 1..=3 {
+        let ok = craft(&mut inv, &recipe);
+        println!(
+            "Lần {}: craft {} | stone còn {} | ruby {}",
+            i,
+            ok,
+            inv.count(stone),
+            inv.count(ruby)
+        );
+    }
 }
