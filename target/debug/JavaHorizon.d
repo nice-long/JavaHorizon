@@ -1,0 +1,1 @@
+/data/data/com.termux/files/home/JavaHorizon/JavaHorizon/target/debug/JavaHorizon: /data/data/com.termux/files/home/JavaHorizon/JavaHorizon/src/assets.rs /data/data/com.termux/files/home/JavaHorizon/JavaHorizon/src/atlas.rs /data/data/com.termux/files/home/JavaHorizon/JavaHorizon/src/main.rs

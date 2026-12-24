@@ -5,3 +5,5 @@ edition = "2024"
 
 [dependencies]
 mlua = { version = "0.10", features = ["lua54", "vendored"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
